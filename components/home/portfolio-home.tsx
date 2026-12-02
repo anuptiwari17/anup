@@ -121,7 +121,8 @@ const PortfolioHome = () => (
       <div className="experience-list">
         {EXPERIENCES.map((experience) => (
           <article className="experience-row" key={experience.slug}>
-            {experience.experienceHistory?.length ? (
+            {"experienceHistory" in experience &&
+            experience.experienceHistory.length ? (
               <div className="experience-history-content sm:col-span-2">
                 <h3 className="experience-history-heading experience-history-heading-home">
                   {experience.experienceOrg.name}
