@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+  <rect width="1600" height="1000" fill="#F4F1EB"/>
+  <path d="M112 120H1488" stroke="#D8D2C8" stroke-width="2"/>
+  <text x="112" y="92" fill="#716B62" font-family="Arial, sans-serif" font-size="22" letter-spacing="5">A KEY-VALUE SERVER</text>
+  <text x="104" y="610" fill="#292821" font-family="Georgia, 'Times New Roman', serif" font-size="300" font-style="italic" letter-spacing="-15">torus</text>
+  <path d="M116 690H344" stroke="#A65D43" stroke-width="5"/>
+  <text x="112" y="765" fill="#5F5A52" font-family="Arial, sans-serif" font-size="34" letter-spacing="0.5">A small data server, built from scratch.</text>
+  <text x="112" y="900" fill="#716B62" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">C++17  ·  TCP  ·  STORAGE</text>
+</svg>

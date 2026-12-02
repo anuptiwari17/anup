@@ -17,9 +17,10 @@ const UsesPage = () => {
   return (
     <>
       <BreadcrumbJsonLd items={usesBreadcrumbs()} />
-      <header className="animate-slide-in space-y-2 px-4 pt-6 pb-4">
-        <Title className="text-xl font-medium italic">{"uses."}</Title>
-        <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
+      <header className="route-heading animate-slide-in">
+        <p className="eyebrow">TOOLS I LIKE WORKING WITH</p>
+        <Title className="mt-3 text-4xl font-medium tracking-[-0.05em] sm:text-5xl">Tools</Title>
+        <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">{DESCRIPTION}</p>
       </header>
 
       <SoftwareSection />

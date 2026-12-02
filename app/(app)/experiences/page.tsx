@@ -20,10 +20,10 @@ const ExperiencesPage = () => {
   return (
     <>
       <BreadcrumbJsonLd items={experiencesBreadcrumbs()} />
-      <div className="animate-slide-in space-y-2 px-4 pt-6 pb-2">
-        <Title className="text-xl font-medium italic">{"experience."}</Title>
-
-        <p className="text-muted-foreground text-sm">{DESCRIPTION}</p>
+      <div className="route-heading animate-slide-in">
+        <p className="eyebrow">THE WORK SO FAR</p>
+        <Title className="mt-3 text-4xl font-medium tracking-[-0.05em] sm:text-5xl">Experience</Title>
+        <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">{DESCRIPTION}</p>
       </div>
       <Section className="delay-100 flex flex-col py-2">
         <ExperiencesView showHeader={false} experiences={experiences} />

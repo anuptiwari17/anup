@@ -24,11 +24,12 @@ const formatPeriod = (start?: string, end?: string) => {
 };
 
 const ExperienceItem = ({
-  slug: _slug,
+  slug,
   experienceTitle,
   experienceDescription,
   experienceOrg,
   experienceStatus,
+  experienceHistory,
   experienceTech,
   category: _category,
   orgDescription: _orgDescription,
@@ -52,20 +53,42 @@ const ExperienceItem = ({
       )}
       {...attr}
     >
-      {/* Row 1: Company Name & Date */}
-      <div className="flex items-baseline justify-between gap-2">
-        <h3 className="font-medium text-foreground text-[15px] tracking-tight truncate">
-          {experienceOrg.name}
-        </h3>
-        <span className="text-xs font-mono text-muted-foreground lowercase shrink-0">
-          {formatPeriod(experienceStatus?.startAt, experienceStatus?.endAt)}
-        </span>
-      </div>
-
-      {/* Row 2: Role */}
-      <div className="text-sm text-muted-foreground font-normal">
-        {experienceTitle}
-      </div>
+      {experienceHistory?.length ? (
+        <>
+          <h3 className="experience-history-heading">
+            {experienceOrg.name}
+          </h3>
+          <div
+            className="experience-history"
+            aria-label={`Roles at ${experienceOrg.name}`}
+          >
+            {experienceHistory.map((entry) => (
+              <div className="experience-history-row" key={entry.role}>
+                <span className="experience-history-title">{entry.role}</span>
+                <time className="experience-history-date">
+                  {entry.startAt} – {entry.endAt}
+                </time>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+            <h3 className="min-w-0 font-medium text-foreground text-[15px] tracking-tight">
+              {experienceOrg.name}
+            </h3>
+            <span className="text-xs font-mono text-muted-foreground lowercase shrink-0">
+              {slug === "hsbc"
+                ? "Summer 2027"
+                : formatPeriod(experienceStatus?.startAt, experienceStatus?.endAt)}
+            </span>
+          </div>
+          <div className="text-sm text-muted-foreground font-normal">
+            {experienceTitle}
+          </div>
+        </>
+      )}
 
       {/* Row 3: Direct 1-sentence summary */}
       {primarySummary && (
@@ -75,7 +98,7 @@ const ExperienceItem = ({
       )}
 
       {/* Expandable details if there are more bullets or tech stack */}
-      {(remainingBullets.length > 0 || experienceTech?.length) && (
+      {(remainingBullets.length > 0 || (experienceTech?.length ?? 0) > 0) && (
         <div className="pt-1">
           <button
             type="button"

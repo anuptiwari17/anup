@@ -16,11 +16,10 @@ export const metadata = createMetadata({
 const ContactPage = () => (
   <>
     <BreadcrumbJsonLd items={contactBreadcrumbs()} />
-    <header className="animate-slide-in space-y-2 px-4 pt-6 pb-2">
-      <Title className="text-2xl font-semibold tracking-tight">
-        {"Contact"}
-      </Title>
-      <p className="text-muted-foreground text-sm">
+    <header className="route-heading animate-slide-in">
+      <p className="eyebrow">I’D LOVE TO HEAR FROM YOU</p>
+      <Title className="mt-3 text-4xl font-medium tracking-[-0.05em] sm:text-5xl">Contact</Title>
+      <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
         Have a question, opportunity, or idea? Send me a message below or reach out via socials.
       </p>
     </header>

@@ -23,7 +23,12 @@ export const ModeToggle = () => {
     <Tooltip>
       <TooltipTrigger
         render={
-          <Button variant="ghost" size="icon-sm" onClick={handleToggle} />
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={handleToggle}
+            aria-label="Toggle color theme"
+          />
         }
       >
         <Icons.theme />

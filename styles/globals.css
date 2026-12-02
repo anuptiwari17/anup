@@ -33,10 +33,10 @@
 @theme inline {
   --breakpoint-xxs: 20rem;
   --breakpoint-xs: 24rem;
-  --font-heading: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist), "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-erode), 'Erode', Georgia, Cambria, serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-heading: var(--font-satoshi), "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-satoshi), "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-erode), "Erode", Georgia, Cambria, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -94,24 +94,24 @@
 }
 
 :root {
-  --background: #faf9f7;
-  --foreground: #17150f;
+  --background: #f7f7f4;
+  --foreground: #20211f;
   --card: #ffffff;
-  --card-foreground: #17150f;
+  --card-foreground: #20211f;
   --popover: #ffffff;
-  --popover-foreground: #17150f;
-  --primary: #17150f;
-  --primary-foreground: #faf9f7;
-  --secondary: #f2efe9;
-  --secondary-foreground: #17150f;
-  --muted: #f2efe9;
-  --muted-foreground: #6b6862;
-  --accent: #f2efe9;
-  --accent-foreground: #17150f;
+  --popover-foreground: #20211f;
+  --primary: #20211f;
+  --primary-foreground: #f7f7f4;
+  --secondary: #eeeee9;
+  --secondary-foreground: #20211f;
+  --muted: #eeeee9;
+  --muted-foreground: #6b6d67;
+  --accent: #f1e7e1;
+  --accent-foreground: #8c3f2a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e6e3dd;
-  --input: #e6e3dd;
-  --ring: #c2654a;
+  --border: #e3e4de;
+  --input: #e3e4de;
+  --ring: #b95538;
   --chart-1: #3f9668;
   --chart-2: #c2654a;
   --chart-3: #55639b;
@@ -145,24 +145,24 @@
 }
 
 .dark {
-  --background: #161513;
-  --foreground: #f5f2ec;
-  --card: #1c1a17;
-  --card-foreground: #f5f2ec;
-  --popover: #1c1a17;
-  --popover-foreground: #f5f2ec;
-  --primary: #f5f2ec;
-  --primary-foreground: #161513;
-  --secondary: #24211d;
-  --secondary-foreground: #f5f2ec;
-  --muted: #24211d;
-  --muted-foreground: #9e988e;
-  --accent: #24211d;
-  --accent-foreground: #f5f2ec;
+  --background: #171816;
+  --foreground: #f1f1ec;
+  --card: #1e201d;
+  --card-foreground: #f1f1ec;
+  --popover: #1e201d;
+  --popover-foreground: #f1f1ec;
+  --primary: #f1f1ec;
+  --primary-foreground: #171816;
+  --secondary: #242621;
+  --secondary-foreground: #f1f1ec;
+  --muted: #242621;
+  --muted-foreground: #a7a9a2;
+  --accent: #30221d;
+  --accent-foreground: #e38363;
   --destructive: oklch(0.704 0.191 22.216);
   --border: #2c2924;
   --input: #2c2924;
-  --ring: #c2654a;
+  --ring: #e38363;
   --chart-1: #3f9668;
   --chart-2: #c2654a;
   --chart-3: #55639b;
@@ -196,20 +196,23 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground font-serif;
+    @apply bg-background text-foreground font-sans antialiased;
   }
   ::selection {
-    background-color: color-mix(in srgb, #c2654a 24%, var(--background));
+    background-color: color-mix(in srgb, #b95538 24%, var(--background));
   }
 }
 
 @utility view-container {
-  @apply mx-auto w-full max-w-screen-sm;
+  @apply mx-auto w-full max-w-5xl;
 }
 
 @utility animate-slide-in {
-  @apply animate-in fade-in slide-in-from-bottom-5 blur-in-md fill-mode-both duration-600;
+  @apply animate-in fade-in slide-in-from-bottom-2 fill-mode-both duration-500;
 }
 
 @utility no-scrollbar {
@@ -217,5 +220,109 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@layer components {
+  .page-main { @apply px-5 pb-8 pt-10 sm:px-8; }
+  .site-header { @apply mx-auto w-full max-w-3xl px-4 pb-4 pt-6 sm:px-8; }
+  .site-header-top { @apply flex items-center justify-between; }
+  .site-brand { @apply text-lg font-semibold tracking-[-0.035em] sm:text-xl; }
+  .site-social-links { @apply mt-3 flex items-center gap-4; }
+  .social-icon-link { @apply inline-flex size-7 items-center justify-center text-muted-foreground transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring; }
+  .portfolio-home { @apply mx-auto w-full max-w-3xl; }
+  .route-heading { @apply mb-8 border-b border-border px-4 py-8; }
+  .project-detail { @apply space-y-8 px-4 py-8; }
+  .project-detail-image { @apply overflow-hidden rounded-sm border border-border p-1; }
+  .intro-section { @apply max-w-[42rem] space-y-4 border-b border-border pb-8 pt-3 text-base leading-7 text-muted-foreground; }
+  .intro-title { @apply text-3xl font-medium tracking-[-0.055em] text-foreground sm:text-4xl; }
+  .intro-role { @apply text-sm font-medium text-muted-foreground; }
+  .eyebrow { @apply font-mono text-[0.68rem] font-medium leading-relaxed tracking-[0.08em] text-muted-foreground; }
+  .inline-link { @apply text-foreground underline decoration-border underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-ring hover:decoration-ring focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring; }
+  .page-section { @apply mt-12 scroll-mt-8 sm:mt-14; }
+  .section-heading { @apply mb-4 border-b border-border pb-3 text-base font-medium text-muted-foreground; }
+  .project-grid { @apply grid grid-cols-1 gap-x-7 gap-y-9 sm:grid-cols-2 sm:gap-y-10; }
+  .project-card { @apply min-w-0; }
+  .project-image-link { @apply block overflow-hidden rounded-sm border border-border bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring; }
+  .project-image-wrap { @apply relative aspect-[1.58] overflow-hidden; }
+  .project-image-placeholder { @apply flex flex-col items-start justify-center gap-2 bg-secondary px-7 text-muted-foreground transition-colors duration-300 group-hover:bg-accent sm:px-9; }
+  .project-image-placeholder span { @apply font-mono text-[0.65rem] uppercase tracking-[0.12em]; }
+  .project-image-placeholder strong { @apply text-3xl font-medium tracking-[-0.06em] text-foreground sm:text-4xl; }
+  .project-image-placeholder small { @apply text-xs; }
+  .project-image { @apply object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]; }
+  .project-meta-row { @apply mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1; }
+  .project-title { @apply text-lg font-medium tracking-[-0.025em] transition-colors hover:text-ring; }
+  .project-category { @apply text-xs text-muted-foreground; }
+  .project-description { @apply mt-2 max-w-prose text-sm leading-6 text-muted-foreground; }
+  .project-links { @apply mt-3 flex gap-5; }
+  .project-links a svg, .section-more svg { @apply transition-transform duration-200; }
+  .project-links a:hover svg, .section-more:hover svg { transform: translate(2px, -2px); }
+  .section-more { @apply mt-7 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-ring; }
+  .experience-list { @apply divide-y divide-border border-y border-border; }
+  .experience-row { @apply grid grid-cols-1 gap-2 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-8; }
+  .experience-topline { @apply flex items-baseline justify-between gap-4 sm:contents; }
+  .experience-topline h3 { @apply text-lg font-medium tracking-[-0.025em]; }
+  .experience-role { @apply mt-1 text-sm text-muted-foreground; }
+  .experience-date { @apply font-mono text-xs text-muted-foreground; }
+  .experience-description { @apply max-w-2xl text-sm leading-6 text-muted-foreground sm:col-start-1; }
+  .experience-history { @apply relative ml-1 flex flex-col border-l border-border pl-4; }
+  .experience-history-row { @apply relative grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-1 text-sm; }
+  .experience-history-row::before { content: ""; position: absolute; top: 0.72rem; left: -1.3rem; width: 0.35rem; height: 0.35rem; border-radius: 9999px; background: var(--muted-foreground); }
+  .experience-history-heading { @apply font-medium text-foreground text-[15px] tracking-tight; }
+  .experience-history-title { @apply font-normal text-muted-foreground; }
+  .experience-history-date { @apply whitespace-nowrap font-mono text-xs text-muted-foreground; }
+  .experience-history-heading-home { @apply text-lg; }
+  .about-section { @apply grid grid-cols-1 gap-7 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]; }
+  .about-section > .border-b { @apply sm:col-span-2; }
+  .about-copy { @apply max-w-2xl text-lg leading-8 text-muted-foreground sm:col-start-2 sm:row-start-2; }
+  .about-location { @apply mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground; }
+  .contact-section { @apply mt-14 scroll-mt-8 border-y border-border py-7; }
+  .contact-row { @apply mt-4 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center; }
+  .contact-row h2 { @apply text-xl font-medium tracking-[-0.025em]; }
+  .contact-invite { @apply text-base font-medium text-foreground; }
+  .contact-email { @apply mt-4 text-sm text-muted-foreground; }
+  .social-links { @apply mt-5 flex flex-wrap gap-x-5 gap-y-2; }
+  .site-footer { @apply mx-auto mt-6 flex w-full max-w-3xl flex-col justify-between gap-3 border-t border-border px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-8; }
+  .footer-links { @apply flex flex-wrap gap-x-5 gap-y-2; }
+  .footer-links a { @apply transition-colors hover:text-foreground; }
+}
+
+.route-heading { @apply px-4 py-8; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition: transform 240ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .project-image-link {
+    transition: border-color 240ms ease;
+  }
+
+  .project-image-link:hover {
+    border-color: color-mix(in srgb, var(--ring) 28%, var(--border));
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .page-main { @apply px-4 pt-2; }
+  .page-section { @apply mt-10 scroll-mt-6; }
+  .project-grid { @apply gap-y-8; }
+  .contact-section { @apply mt-12 scroll-mt-6; }
+}
+
+@media (max-width: 34rem) {
+  .experience-history-row { @apply grid-cols-1 gap-y-0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

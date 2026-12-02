@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { ContentTOC } from "@/components/content-toc";
 import { MdxBody } from "@/components/mdx-body";
 import { TrackedProjectLinks } from "@/components/project/tracked-links";
-import { Badge } from "@/components/ui/badge";
 import { glimpse } from "@/components/ui/glimpse/server";
 import { Title } from "@/components/ui/title";
 import { ROUTES } from "@/constants/routes";
@@ -49,7 +49,7 @@ const getPreviewImage = async (project: Project): Promise<string | null> => {
     return project.image;
   }
 
-  const url = project.links.website ?? project.links.github;
+  const url = project.links.website;
   if (!url) {
     return null;
   }
@@ -83,30 +83,25 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
 
       <ContentTOC items={tocItems} />
 
-      <article className="px-4 py-6 space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Badge variant="outline" className="text-muted-foreground">
-            {project.category}
-          </Badge>
-          <span aria-hidden>·</span>
-          <time dateTime={`${project.date.year}-${project.date.month}`}>
-            {formatProjectDate(project.date)}
-          </time>
-        </div>
-
-        <header className="animate-slide-in space-y-2">
-          <Title className="font-sans">{project.title}</Title>
-          <p className="text-muted-foreground text-sm">{project.description}</p>
+      <article className="project-detail">
+        <header className="route-heading animate-slide-in">
+          <p className="eyebrow">
+            {project.category.toUpperCase()}
+            {project.date && ` · ${formatProjectDate(project.date).toUpperCase()}`}
+          </p>
+          <Title className="mt-3 text-4xl font-medium tracking-[-0.05em] sm:text-5xl">{project.title}</Title>
+          <p className="mt-4 max-w-2xl text-lg leading-7 text-muted-foreground">{project.description}</p>
         </header>
 
         {imageSrc && (
-          <div className="animate-slide-in delay-100 rounded-md border p-1">
-            <div className="relative aspect-1200/630 w-full overflow-hidden rounded-sm border border-border select-none">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+          <div className="project-detail-image animate-slide-in delay-100">
+            <div className="relative aspect-[1.58] w-full overflow-hidden rounded-sm">
+              <Image
                 src={imageSrc}
                 alt={project.title}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 900px) 100vw, 900px"
+                className="object-cover"
               />
             </div>
           </div>

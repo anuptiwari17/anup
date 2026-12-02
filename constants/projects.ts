@@ -25,7 +25,7 @@ export const PROJECTS = [
       year: 2026,
     },
     description:
-      "Engineered an end-to-end Retrieval-Augmented Generation platform supporting parallel ingestion of multi-format documents (PDFs, web URLs, YouTube transcripts) with source-verifiable citations.",
+      "Ask questions about PDFs, websites, and videos, with answers linked back to their sources.",
     featured: true,
     image: "/projects/cirix.png",
     links: {
@@ -43,7 +43,7 @@ export const PROJECTS = [
       year: 2026,
     },
     description:
-      "Designed and deployed a secure enterprise management backend managing hierarchical task assignment, status transition lifecycles, Row-Level Security, and sub-50ms response times.",
+      "A team task app with roles, live updates, and clear progress reports.",
     featured: true,
     image: "/projects/nucleo.png",
     links: {
@@ -55,14 +55,41 @@ export const PROJECTS = [
     title: "Nucleo",
   },
   {
+    category: "Systems Programming",
+    description:
+      "A small in-memory key-value server in C++17, built to learn how data stores and TCP servers work.",
+    featured: true,
+    image: "/projects/torus.svg",
+    links: {
+      github: "https://github.com/anuptiwari17/torus",
+    },
+    slug: "torus",
+    source: "personal",
+    title: "Torus",
+  },
+  {
+    category: "API",
+    description:
+      "A lightweight API client that sends requests, inspects responses, and uses AI to explain failed calls.",
+    featured: true,
+    image: "/projects/glint.png",
+    links: {
+      github: "https://github.com/anuptiwari17/Glint",
+      website: "https://glintapi.vercel.app/",
+    },
+    slug: "glint",
+    source: "personal",
+    title: "Glint",
+  },
+  {
     category: "Civic Automation Platform",
     date: {
       month: "May",
       year: 2026,
     },
     description:
-      "Automated grievance tracking platform with algorithmic authority routing based on natural language categorization, jurisdiction mapping, and real-time petition validation.",
-    featured: true,
+      "Report a local issue, follow its progress, and build support for a petition.",
+    featured: false,
     image: "/projects/nyaysetu.png",
     links: {
       github: "https://github.com/anuptiwari17/nyaysetu",
@@ -79,8 +106,8 @@ export const PROJECTS = [
       year: 2026,
     },
     description:
-      "A sleek, dark-themed Software Asset Management platform frontend focused on premium UI and motion design with GSAP and Framer Motion.",
-    featured: true,
+      "A software asset management interface for tracking licenses, compliance, and usage.",
+    featured: false,
     image: "/projects/sriska.png",
     links: {
       github: "https://github.com/anuptiwari17/sam",

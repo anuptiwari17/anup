@@ -17,6 +17,7 @@ export type ProjectCategory =
   | "Enterprise Systems"
   | "Civic Automation Platform"
   | "Open Source"
+  | "Systems Programming"
   | "Tool"
   | "API"
   | "Product"
@@ -39,7 +40,7 @@ export interface Project {
   description: string;
   category: ProjectCategory;
   source: ProjectSource;
-  date: ProjectDate;
+  date?: ProjectDate;
   featured?: boolean;
   links: ProjectLinks;
   image?: string;
