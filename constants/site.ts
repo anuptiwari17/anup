@@ -13,8 +13,8 @@ export const SITE = {
     TWITTER: "@offsidetwt",
   },
   DESCRIPTION: {
-    LONG: "Software Developer based in Jalandhar, India. Focused on Backend Engineering, Distributed Systems, Full-Stack Development, Systems & APIs, RAG / Vector Search, Database Engineering, and Algorithmic Problem Solving.",
-    SHORT: "I build software that scales.",
+    LONG: "Anup Tiwari is a software developer in Jalandhar, India. He builds web apps, backend services, and tools that help people get things done.",
+    SHORT: "I build useful web products and the systems behind them.",
   },
   KEYWORDS: [
     "Anup Tiwari",
@@ -36,8 +36,8 @@ export const SITE = {
 } as const;
 
 export const META_THEME_COLORS = {
-  dark: "#161513",
-  light: "#faf9f7",
+  dark: "#171816",
+  light: "#f7f7f4",
 };
 
 export const UTM_PARAMS = {

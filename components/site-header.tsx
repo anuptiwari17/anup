@@ -1,16 +1,45 @@
-import { MainNav } from "@/components/main-nav";
+import { Mail } from "lucide-react";
+import Link from "next/link";
+
+import { Icons } from "@/components/icons";
 import { ModeToggle } from "@/components/mode-toggle";
+import { LINK } from "@/constants/links";
+
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: LINK.GITHUB, icon: Icons.github },
+  { label: "LinkedIn", href: LINK.LINKEDIN, icon: Icons.linkedin },
+  { label: "X", href: LINK.X, icon: Icons.x },
+] as const;
 
 const SiteHeader = () => (
-  <header className="sticky top-3 sm:top-4 z-40 w-full px-3 sm:px-4 pointer-events-none">
-    <div className="view-container pointer-events-auto">
-      <div className="flex items-center justify-between gap-2 p-1.5 rounded-full border border-border/60 bg-background/80 dark:bg-neutral-950/80 backdrop-blur-md shadow-xs transition-all">
-        <MainNav />
-        <div className="flex items-center gap-1 shrink-0 pl-1.5 pr-0.5 border-l border-border/40">
-          <ModeToggle />
-        </div>
-      </div>
+  <header className="site-header">
+    <div className="site-header-top">
+      <Link href="/" className="site-brand" aria-label="Anup Tiwari, home">
+        Anup Tiwari
+      </Link>
+      <ModeToggle />
     </div>
+    <nav aria-label="Social links" className="site-social-links">
+      {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          className="social-icon-link"
+        >
+          <Icon aria-hidden="true" className="size-4" />
+        </a>
+      ))}
+      <a
+        href={`mailto:${LINK.EMAIL}`}
+        aria-label="Email Anup"
+        className="social-icon-link"
+      >
+        <Mail aria-hidden="true" className="size-4" />
+      </a>
+    </nav>
   </header>
 );
 

@@ -1,0 +1,23 @@
+---
+title: Glint
+description: Send API requests, inspect responses, and get help understanding failed calls.
+slug: glint
+category: API tools
+---
+
+# What it does
+
+Glint is a small workbench for sending HTTP requests and reading the responses. It supports common methods, request headers, and JSON bodies. When a request fails, it can use Gemini to explain the response and suggest what to check.
+
+## How it works
+
+Requests can be sent from the browser or through an Express proxy when a service blocks browser requests. The response view shows the status, time, headers, and body. Glint also keeps recent requests in the browser so they are easy to run again.
+
+## Built with
+
+The interface uses React, Tailwind CSS, and Axios. An Express server handles proxy requests and the AI diagnostics. Request history is stored in the browser by default.
+
+## Links
+
+- **Live site:** [glintapi.vercel.app](https://glintapi.vercel.app/)
+- **Source code:** [github.com/anuptiwari17/Glint](https://github.com/anuptiwari17/Glint)

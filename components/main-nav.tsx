@@ -15,12 +15,10 @@ interface NavItemConfig {
 }
 
 const NAV_ITEMS: NavItemConfig[] = [
-  { href: ROUTES.HOME, id: "home", label: "Home" },
-  { href: ROUTES.PROJECTS, id: "projects", label: "Projects" },
-  { href: ROUTES.EXPERIENCES, id: "experiences", label: "Work" },
-  { href: ROUTES.USES, id: "uses", label: "Skills" },
+  { href: `${ROUTES.HOME}#work`, id: "projects", label: "Work" },
+  { href: `${ROUTES.HOME}#experience`, id: "experiences", label: "Experience" },
+  { href: `${ROUTES.HOME}#about`, id: "home", label: "About" },
   { href: ROUTES.RESUME, id: "resume", label: "Resume" },
-  { href: ROUTES.CONTACT, id: "contact", label: "Contact" },
 ];
 
 const MainNav = () => {
@@ -28,18 +26,19 @@ const MainNav = () => {
   const activeSection = getActiveSection(pathname);
 
   return (
-    <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth min-w-0 flex-1 py-0.5">
+    <nav aria-label="Main navigation" className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth min-w-0 py-0.5">
       {NAV_ITEMS.map((item) => {
-        const isActive = activeSection === item.id;
+        const isActive = pathname !== ROUTES.HOME && activeSection === item.id;
         return (
           <Link
             key={item.id}
             href={item.href}
             className={cn(
-              "font-sans text-xs sm:text-[13px] font-medium tracking-tight transition-all duration-200 px-3 py-1.5 rounded-full shrink-0 select-none",
+              "nav-link font-sans text-xs sm:text-sm font-medium tracking-tight transition-colors duration-200 px-2.5 py-2 shrink-0 select-none",
+              item.label === "Experience" && "experience-nav",
               isActive
-                ? "bg-foreground text-background font-semibold dark:bg-white dark:text-black shadow-xs"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
             {item.label}

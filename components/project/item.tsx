@@ -143,7 +143,7 @@ const ProjectItem = ({
   return (
     <div
       className={cn(
-        "py-4 w-full space-y-1 transition-[border-color,opacity] duration-50 hover:opacity-100 group-hover:opacity-30",
+        "w-full space-y-1 py-4 transition-opacity duration-200",
         className
       )}
       {...attr}
