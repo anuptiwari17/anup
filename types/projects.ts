@@ -34,6 +34,12 @@ export interface ProjectLinks {
   post?: string;
 }
 
+export interface ProjectDetails {
+  whatItDoes: string;
+  howItWorks: string;
+  builtWith: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -44,6 +50,7 @@ export interface Project {
   featured?: boolean;
   links: ProjectLinks;
   image?: string;
+  details?: ProjectDetails;
 }
 
 export interface TOCItem {

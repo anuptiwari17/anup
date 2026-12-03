@@ -49,8 +49,9 @@ const PortfolioHome = () => (
         use and dependable behind the scenes.
       </p>
       <p>
-        Recently, I’ve built tools for working with APIs and search, along with
-        a small key-value server in C++.
+        My recent projects include an API testing tool that uses AI to explain
+        failed requests, a tool for finding answers in documents and videos,
+        and a small key-value server in C++.
         <a className="inline-link" href="#work"> Take a look at a few projects</a>.
         You can also read my <Link className="inline-link" href="/resume">résumé</Link> or
         <a className="inline-link" href={`mailto:${LINK.EMAIL}`}> get in touch</a>.

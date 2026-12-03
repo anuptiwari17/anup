@@ -1,8 +1,9 @@
 "use client";
 
-import { GlobeIcon } from "lucide-react";
+import { ArrowRight, GlobeIcon, X } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import { Dialog } from "@base-ui/react/dialog";
 
 import { Icons } from "@/components/icons";
 import { MediaPreview } from "@/components/media-preview";
@@ -107,6 +108,7 @@ interface ProjectItemProps
   extends
     Omit<React.HTMLAttributes<HTMLDivElement>, "title">,
     Pick<Project, "slug" | "title" | "description" | "links"> {
+  details?: Project["details"];
   image?: string;
   showHeader?: boolean;
   variant?: string;
@@ -118,6 +120,7 @@ const ProjectItem = ({
   title,
   links,
   description,
+  details,
   image: projectImageProp,
   showHeader = true,
   className,
@@ -188,6 +191,60 @@ const ProjectItem = ({
       </div>
 
       <p className="text-muted-foreground text-sm font-normal">{description}</p>
+      {!showHeader && details ? (
+        <Dialog.Root>
+          <Dialog.Trigger
+            className="group/more mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            More details
+            <ArrowRight
+              aria-hidden="true"
+              className="size-3.5 transition-transform duration-200 group-hover/more:translate-x-0.5"
+            />
+          </Dialog.Trigger>
+          <Dialog.Portal>
+            <Dialog.Backdrop className="fixed inset-0 z-50 bg-background/75 backdrop-blur-[2px] data-closed:animate-out data-closed:fade-out-0 data-open:animate-in data-open:fade-in-0 motion-reduce:animate-none" />
+            <Dialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6">
+              <Dialog.Popup className="relative my-auto w-full max-w-xl rounded-md border border-border bg-background px-5 py-6 text-foreground shadow-xl outline-none data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 motion-reduce:animate-none sm:px-8 sm:py-8">
+                <Dialog.Close
+                  aria-label="Close project details"
+                  className="absolute right-4 top-4 inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-6 sm:top-6"
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </Dialog.Close>
+                <p className="eyebrow pr-10">PROJECT DETAILS</p>
+                <Dialog.Title className="mt-3 text-2xl font-medium tracking-[-0.04em] sm:text-3xl">
+                  {title}
+                </Dialog.Title>
+                <Dialog.Description className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
+                  {description}
+                </Dialog.Description>
+
+                <dl className="mt-7 divide-y divide-border border-y border-border">
+                  <div className="grid gap-1.5 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5">
+                    <dt className="eyebrow">What it does</dt>
+                    <dd className="text-sm leading-6 text-muted-foreground">
+                      {details.whatItDoes}
+                    </dd>
+                  </div>
+                  <div className="grid gap-1.5 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5">
+                    <dt className="eyebrow">How it works</dt>
+                    <dd className="text-sm leading-6 text-muted-foreground">
+                      {details.howItWorks}
+                    </dd>
+                  </div>
+                  <div className="grid gap-1.5 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5">
+                    <dt className="eyebrow">Built with</dt>
+                    <dd className="text-sm leading-6 text-muted-foreground">
+                      {details.builtWith.join(" · ")}
+                    </dd>
+                  </div>
+                </dl>
+              </Dialog.Popup>
+            </Dialog.Viewport>
+          </Dialog.Portal>
+        </Dialog.Root>
+      ) : null}
     </div>
   );
 };
