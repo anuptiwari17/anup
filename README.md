@@ -25,6 +25,8 @@ Personal portfolio website showcasing work as a Software Developer.
 
 Please refer to the [Development Guide](./DEVELOPMENT.md) for more details.
 
+For visual and interaction standards, see the [Design Language](./DESIGN.md).
+
 ## License
 
 Licensed under the [MIT license](./LICENSE).

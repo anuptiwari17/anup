@@ -56,6 +56,7 @@ const ProjectsViewList = ({
           slug={project.slug}
           title={project.title}
           description={project.description}
+          details={project.details}
           image={project.image}
           links={project.links}
           previews={previews}
