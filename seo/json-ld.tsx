@@ -59,7 +59,7 @@ const FAQJsonLd = () => {
     },
     {
       answer:
-        "Specializing in Backend Engineering, Distributed Systems, RAG pipelines, and Full-Stack Web Applications.",
+        "Full-stack web development, multi-tenant backend systems, Cloudflare Workers, TypeScript, Next.js, and PostgreSQL.",
       question: `What are ${SITE.AUTHOR.NAME}'s areas of expertise?`,
     },
     {
@@ -115,53 +115,9 @@ const projectsBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
   ...(current ? [current] : []),
 ];
 
-const craftsBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
-  HOME_BREADCRUMB,
-  { name: "Crafts", path: ROUTES.CRAFTS },
-  ...(current ? [current] : []),
-];
-
 const experiencesBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
   HOME_BREADCRUMB,
   { name: "Experience", path: ROUTES.EXPERIENCES },
-  ...(current ? [current] : []),
-];
-
-const favoritesBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
-  HOME_BREADCRUMB,
-  { name: "Favorites", path: ROUTES.FAVORITES },
-  ...(current ? [current] : []),
-];
-
-const sponsorsBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
-  HOME_BREADCRUMB,
-  { name: "Sponsors", path: ROUTES.SPONSORS },
-  ...(current ? [current] : []),
-];
-
-const writingBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
-  HOME_BREADCRUMB,
-  { name: "Writing", path: ROUTES.WRITING },
-  ...(current ? [current] : []),
-];
-
-const colophonBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
-  HOME_BREADCRUMB,
-  { name: "Colophon", path: ROUTES.COLOPHON },
-  ...(current ? [current] : []),
-];
-
-const testimonialsBreadcrumbs = (
-  current?: BreadcrumbItem
-): BreadcrumbItem[] => [
-  HOME_BREADCRUMB,
-  { name: "Testimonials", path: ROUTES.TESTIMONIALS },
-  ...(current ? [current] : []),
-];
-
-const usesBreadcrumbs = (current?: BreadcrumbItem): BreadcrumbItem[] => [
-  HOME_BREADCRUMB,
-  { name: "Uses", path: ROUTES.USES },
   ...(current ? [current] : []),
 ];
 
@@ -190,17 +146,10 @@ const JsonLdScripts = () => (
 
 export {
   BreadcrumbJsonLd,
-  colophonBreadcrumbs,
   contactBreadcrumbs,
-  craftsBreadcrumbs,
   experiencesBreadcrumbs,
-  favoritesBreadcrumbs,
   JsonLdScripts,
   projectsBreadcrumbs,
-  sponsorsBreadcrumbs,
-  testimonialsBreadcrumbs,
-  usesBreadcrumbs,
-  writingBreadcrumbs,
   WebsiteJsonLd,
   OrganizationJsonLd,
   FAQJsonLd,

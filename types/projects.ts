@@ -23,11 +23,6 @@ export type ProjectCategory =
   | "Product"
   | "Boilerplate";
 
-export interface ProjectDate {
-  month: string;
-  year: number;
-}
-
 export interface ProjectLinks {
   website?: string;
   github?: string;
@@ -46,7 +41,6 @@ export interface Project {
   description: string;
   category: ProjectCategory;
   source: ProjectSource;
-  date?: ProjectDate;
   featured?: boolean;
   links: ProjectLinks;
   image?: string;

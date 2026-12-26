@@ -20,10 +20,6 @@ export const DEFAULT_PROJECT_SOURCE: ProjectSource = "personal";
 export const PROJECTS = [
   {
     category: "Distributed Systems & RAG",
-    date: {
-      month: "July",
-      year: 2026,
-    },
     description:
       "Ask questions about PDFs, websites, and videos, with answers linked back to their sources.",
     details: {
@@ -66,10 +62,6 @@ export const PROJECTS = [
   },
   {
     category: "Enterprise Systems",
-    date: {
-      month: "June",
-      year: 2026,
-    },
     description:
       "A team task app with roles, live updates, and clear progress reports.",
     details: {
@@ -111,10 +103,6 @@ export const PROJECTS = [
   },
   {
     category: "Civic Automation Platform",
-    date: {
-      month: "May",
-      year: 2026,
-    },
     description:
       "Report a local issue, follow its progress, and build support for a petition.",
     details: {
@@ -136,10 +124,6 @@ export const PROJECTS = [
   },
   {
     category: "Software Development",
-    date: {
-      month: "August",
-      year: 2026,
-    },
     description:
       "A software asset management interface for tracking licenses, compliance, and usage.",
     details: {

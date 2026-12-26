@@ -11,7 +11,7 @@ export const USER = {
   },
   avatar:
     "https://github.com/anuptiwari17.png",
-  company: currentExperience ? currentExperience.experienceOrg.name : "Byteoski Developers",
+  company: currentExperience ? currentExperience.experienceOrg.name : "Biglyp",
   email: LINK.EMAIL,
   firstName: "Anup",
   jobTitle: "Software Developer",

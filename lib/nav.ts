@@ -5,12 +5,8 @@ import type { NavItem, SectionId } from "@/types/nav";
 const SECTION_ROUTES: { id: SectionId; route: string }[] = [
   { id: "contact", route: ROUTES.CONTACT },
   { id: "projects", route: ROUTES.PROJECTS },
-  { id: "crafts", route: ROUTES.CRAFTS },
   { id: "experiences", route: ROUTES.EXPERIENCES },
-  { id: "favorites", route: ROUTES.FAVORITES },
   { id: "resume", route: ROUTES.RESUME },
-  { id: "stats", route: ROUTES.STATS },
-  { id: "uses", route: ROUTES.USES },
 ];
 
 export const isNavGroupActive = (

@@ -1,4 +1,4 @@
-import type { NavGroup, NavItem } from "@/types/nav";
+import type { NavItem } from "@/types/nav";
 
 import { ROUTES } from "./routes";
 import { getBaseUrl } from "./url";
@@ -13,22 +13,25 @@ export const SITE = {
     TWITTER: "@offsidetwt",
   },
   DESCRIPTION: {
-    LONG: "Anup Tiwari is a software developer in Jalandhar, India. He builds web apps, backend services, and tools that help people get things done.",
-    SHORT: "I build useful web products and the systems behind them.",
+    LONG: "Anup Tiwari is a software developer in Jalandhar, India. He builds full-stack web apps and multi-tenant backend systems—currently engineering Biglyp ERP on Cloudflare Workers and joining HSBC as a summer intern in 2027.",
+    SHORT: "I build full-stack web apps and multi-tenant backend systems.",
   },
   KEYWORDS: [
     "Anup Tiwari",
     "Software Developer",
-    "Software Engineer",
-    "Backend Engineer",
-    "Distributed Systems",
     "Full-Stack Developer",
-    "RAG",
-    "FastAPI",
+    "Backend Engineer",
+    "TypeScript",
+    "Cloudflare Workers",
+    "Hono",
+    "Drizzle ORM",
+    "Next.js",
+    "React",
     "Node.js",
     "PostgreSQL",
-    "Next.js",
-    "Python",
+    "Multi-Tenant SaaS",
+    "OpenAPI",
+    "RBAC",
     "Portfolio",
   ],
   NAME,
@@ -54,50 +57,5 @@ export const NAV_STANDALONE: NavItem[] = [
     href: ROUTES.CONTACT,
     id: "contact",
     label: "contact",
-  },
-];
-
-export const NAV_GROUPS: NavGroup[] = [
-  {
-    id: "work",
-    items: [
-      {
-        href: ROUTES.USES,
-        id: "uses",
-        label: "uses",
-      },
-      {
-        href: ROUTES.PROJECTS,
-        id: "projects",
-        label: "projects",
-      },
-      {
-        href: ROUTES.CRAFTS,
-        id: "crafts",
-        label: "crafts",
-      },
-      {
-        href: ROUTES.EXPERIENCES,
-        id: "experiences",
-        label: "experience",
-      },
-    ],
-    label: "work",
-  },
-  {
-    id: "extras",
-    items: [
-      {
-        href: ROUTES.STATS,
-        id: "stats",
-        label: "stats",
-      },
-      {
-        href: ROUTES.FAVORITES,
-        id: "favorites",
-        label: "favorites",
-      },
-    ],
-    label: "extras",
   },
 ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useState } from "react";
 
 import type { GlimpseData } from "@/components/ui/glimpse/types";
@@ -56,7 +56,22 @@ const ExperienceItem = ({
       {experienceHistory?.length ? (
         <>
           <h3 className="experience-history-heading">
-            {experienceOrg.name}
+            {experienceOrg.link ? (
+              <a
+                href={experienceOrg.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="experience-org-link group/org"
+              >
+                {experienceOrg.name}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover/org:translate-x-0.5 group-hover/org:-translate-y-0.5 group-hover/org:text-ring"
+                />
+              </a>
+            ) : (
+              experienceOrg.name
+            )}
           </h3>
           <div
             className="experience-history"
@@ -76,7 +91,22 @@ const ExperienceItem = ({
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
             <h3 className="min-w-0 font-medium text-foreground text-[15px] tracking-tight">
-              {experienceOrg.name}
+              {experienceOrg.link ? (
+                <a
+                  href={experienceOrg.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="experience-org-link group/org"
+                >
+                  {experienceOrg.name}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover/org:translate-x-0.5 group-hover/org:-translate-y-0.5 group-hover/org:text-ring"
+                  />
+                </a>
+              ) : (
+                experienceOrg.name
+              )}
             </h3>
             <span className="text-xs font-mono text-muted-foreground lowercase shrink-0">
               {slug === "hsbc"
@@ -106,7 +136,7 @@ const ExperienceItem = ({
             aria-expanded={isExpanded}
             className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer select-none"
           >
-            <span>{isExpanded ? "Show less" : "More details"}</span>
+            <span>{isExpanded ? "Hide details" : "Role details"}</span>
             <ChevronDown
               className={cn(
                 "size-3.5 transition-transform duration-200",
