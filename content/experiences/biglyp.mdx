@@ -1,0 +1,26 @@
+---
+slug: biglyp
+---
+
+## Highlights
+
+- Architected and built the entire backend of **Biglyp ERP**, a multi-tenant Education ERP on Cloudflare Workers, powering its Next.js web platform.
+- Engineered a layered Hono, Drizzle ORM, and D1/R2/KV backend from scratch with strict tenant isolation and generated OpenAPI TypeScript contracts.
+- Built auth and dynamic RBAC with refresh-token rotation, session revocation, module-scoped permissions, and multi-role context switching.
+- Designed an adapter-based HR webhook sync engine with AES-256-GCM encrypted secrets, constant-time HMAC-SHA256 verification, replay/idempotency guards, and atomic exit revocation.
+- Shipped core school modules across admissions, attendance, exams, homework, timetables, and helpdesk, backed by automated unit tests, local D1/R2/KV integration tests, and Cloudflare CI/CD via OpenNext.
+
+## Tech stack
+
+<TechStack
+  items={[
+    "Cloudflare Workers",
+    "Hono",
+    "Drizzle ORM",
+    "D1 / R2 / KV",
+    "TypeScript",
+    "Next.js",
+    "OpenNext",
+    "Vitest",
+  ]}
+/>

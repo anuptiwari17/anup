@@ -1,6 +1,6 @@
 import { env } from "@/env";
 
-export const FALLBACK_SITE_ORIGIN = "https://github.com/anuptiwari17/anup-portfolio" as const;
+export const FALLBACK_SITE_ORIGIN = "https://github.com/anuptiwari17/anup" as const;
 
 export const formatUrl = (urlStr: string): string => {
   if (!urlStr) return FALLBACK_SITE_ORIGIN;

@@ -2,29 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 
+import { HomeExperienceItem } from "@/components/experience/home-experience-item";
 import { EXPERIENCES } from "@/constants/experiences";
 import { LINK } from "@/constants/links";
 import { getFeaturedProjects } from "@/lib/projects";
 
 const FEATURED_PROJECTS = getFeaturedProjects();
-
-const PROJECT_DESCRIPTIONS: Record<string, string> = {
-  cirix: "Ask questions about PDFs, websites, and videos, with answers linked back to their sources.",
-  nucleo: "A team task app with roles, live updates, and clear progress reports.",
-  nyaysetu: "A way to report local issues, follow their progress, and build support for a petition.",
-  sriska: "A software asset platform with a clear interface for tracking licenses and usage.",
-  glint: "Send API requests, inspect responses, and get help understanding failed calls.",
-  torus: "A small C++ key-value server that handles TCP clients and expiring data.",
-};
-
-const PROJECT_LABELS: Record<string, string> = {
-  cirix: "AI · Search",
-  nucleo: "Team tools",
-  nyaysetu: "Civic technology",
-  sriska: "Product design",
-  glint: "API tools",
-  torus: "C++ · Systems",
-};
 
 const SectionHeading = ({ title, id }: { title: string; id: string }) => (
   <h2 id={id} className="section-heading">
@@ -45,15 +28,13 @@ const PortfolioHome = () => (
         Software developer based in Jalandhar, India.
       </p>
       <p>
-        I build web apps and backend services. I like making products easy to
-        use and dependable behind the scenes.
+        I build full-stack web apps and multi-tenant backend systems. Right now
+        I’m building the backend for Biglyp ERP on Cloudflare Workers, and I’m
+        joining HSBC as a summer intern in 2027.
       </p>
       <p>
-        My recent projects include an API testing tool that uses AI to explain
-        failed requests, a tool for finding answers in documents and videos,
-        and a small key-value server in C++.
-        <a className="inline-link" href="#work"> Take a look at a few projects</a>.
-        You can also read my <Link className="inline-link" href="/resume">résumé</Link> or
+        <a className="inline-link" href="#work">Take a look at a few projects</a>,
+        read my <Link className="inline-link" href="/resume">résumé</Link>, or
         <a className="inline-link" href={`mailto:${LINK.EMAIL}`}> get in touch</a>.
       </p>
     </section>
@@ -80,7 +61,7 @@ const PortfolioHome = () => (
                 </div>
               ) : (
                 <div className="project-image-wrap project-image-placeholder">
-                  <span>{PROJECT_LABELS[project.slug] ?? project.category}</span>
+                  <span>{project.category}</span>
                   <strong>{project.title}</strong>
                   <small>Built by Anup Tiwari</small>
                 </div>
@@ -90,13 +71,9 @@ const PortfolioHome = () => (
               <h3 className="project-title">
                 <Link href={`/projects/${project.slug}`}>{project.title}</Link>
               </h3>
-              <span className="project-category">
-                {PROJECT_LABELS[project.slug] ?? project.category}
-              </span>
+              <span className="project-category">{project.category}</span>
             </div>
-            <p className="project-description">
-              {PROJECT_DESCRIPTIONS[project.slug] ?? project.description}
-            </p>
+            <p className="project-description">{project.description}</p>
             <div className="project-links">
               {project.links.website ? (
                 <a href={project.links.website} target="_blank" rel="noopener noreferrer">
@@ -120,52 +97,80 @@ const PortfolioHome = () => (
     <section id="experience" className="page-section" aria-labelledby="experience-title">
       <SectionHeading title="Experience" id="experience-title" />
       <div className="experience-list">
-        {EXPERIENCES.map((experience) => (
-          <article className="experience-row" key={experience.slug}>
-            {"experienceHistory" in experience &&
-            experience.experienceHistory.length ? (
-              <div className="experience-history-content sm:col-span-2">
-                <h3 className="experience-history-heading experience-history-heading-home">
-                  {experience.experienceOrg.name}
-                </h3>
-                <div className="experience-history">
-                  {experience.experienceHistory.map((entry) => (
-                    <div className="experience-history-row" key={entry.role}>
-                      <span className="experience-history-title">{entry.role}</span>
-                      <time className="experience-history-date">
-                        {entry.startAt} – {entry.endAt}
-                      </time>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="experience-topline">
-                  <div>
-                    <h3>{experience.experienceOrg.name}</h3>
-                    <p className="experience-role">{experience.experienceTitle}</p>
+        {EXPERIENCES.map((experience) => {
+          if (
+            "experienceHistory" in experience &&
+            experience.experienceHistory.length
+          ) {
+            return (
+              <article className="experience-row" key={experience.slug}>
+                <div className="experience-history-content sm:col-span-2">
+                  <h3 className="experience-history-heading experience-history-heading-home">
+                    {experience.experienceOrg.link ? (
+                      <a
+                        href={experience.experienceOrg.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="experience-org-link group/org"
+                      >
+                        {experience.experienceOrg.name}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover/org:translate-x-0.5 group-hover/org:-translate-y-0.5 group-hover/org:text-ring"
+                        />
+                      </a>
+                    ) : (
+                      experience.experienceOrg.name
+                    )}
+                  </h3>
+                  <div className="experience-history">
+                    {experience.experienceHistory.map((entry) => (
+                      <div className="experience-history-row" key={entry.role}>
+                        <span className="experience-history-title">
+                          {entry.role}
+                        </span>
+                        <time className="experience-history-date">
+                          {entry.startAt} – {entry.endAt}
+                        </time>
+                      </div>
+                    ))}
                   </div>
-                  <time className="experience-date">
-                    {experience.slug === "hsbc"
-                      ? "Summer 2027"
-                      : formatPeriod(
-                          experience.experienceStatus.startAt,
-                          experience.experienceStatus.endAt,
-                        )}
-                  </time>
                 </div>
-                <p className="experience-description">
-                  {experience.slug === "hsbc"
-                    ? "Joining HSBC as a summer intern in 2027."
-                    : experience.slug === "byteoski"
-                    ? "Built notification and search services, and helped improve shared parts of a Flutter app."
-                    : "Worked on assessment tools, live updates, scoring, and dashboards for schools and their teams."}
-                </p>
-              </>
-            )}
-          </article>
-        ))}
+              </article>
+            );
+          }
+
+          const summary =
+            experience.slug === "hsbc"
+              ? "Joining HSBC as a summer intern in 2027."
+              : (experience.experienceDescription[0] ?? "");
+
+          const details =
+            experience.slug === "hsbc"
+              ? []
+              : experience.experienceDescription.slice(1);
+
+          return (
+            <HomeExperienceItem
+              key={experience.slug}
+              orgName={experience.experienceOrg.name}
+              orgLink={experience.experienceOrg.link || undefined}
+              roleTitle={experience.experienceTitle}
+              periodLabel={
+                experience.slug === "hsbc"
+                  ? "Summer 2027"
+                  : formatPeriod(
+                      experience.experienceStatus.startAt,
+                      experience.experienceStatus.endAt
+                    )
+              }
+              isCurrent={experience.experienceStatus.endAt === "Present"}
+              summary={summary}
+              details={details}
+              tech={experience.experienceTech}
+            />
+          );
+        })}
       </div>
     </section>
 

@@ -5,7 +5,6 @@ import {
 } from "@/constants/projects";
 import type {
   Project,
-  ProjectDate,
   ProjectSource,
   ProjectSourceOption,
 } from "@/types/projects";
@@ -26,9 +25,6 @@ export const getProjectBySlug = (slug: string): Project | undefined =>
   PROJECTS.find((p) => p.slug === slug);
 
 export const getProjectSlugs = (): string[] => PROJECTS.map((p) => p.slug);
-
-export const formatProjectDate = (date: ProjectDate): string =>
-  `${date.month} ${date.year}`;
 
 export const collectProjectUrls = (
   projectList: readonly Project[]

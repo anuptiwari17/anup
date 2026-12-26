@@ -1,13 +1,9 @@
 export type SectionId =
   | "contact"
-  | "crafts"
   | "experiences"
-  | "favorites"
   | "home"
   | "projects"
-  | "resume"
-  | "stats"
-  | "uses";
+  | "resume";
 
 export type NavGroupId = "extras" | "work";
 

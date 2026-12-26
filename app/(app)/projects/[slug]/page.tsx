@@ -10,11 +10,7 @@ import { Title } from "@/components/ui/title";
 import { ROUTES } from "@/constants/routes";
 import { getProjectMdxEntry } from "@/lib/content/projects";
 import { tocFromMdast } from "@/lib/content/toc";
-import {
-  formatProjectDate,
-  getProjectBySlug,
-  getProjectSlugs,
-} from "@/lib/projects";
+import { getProjectBySlug, getProjectSlugs } from "@/lib/projects";
 import { BreadcrumbJsonLd, projectsBreadcrumbs } from "@/seo/json-ld";
 import { createMetadata } from "@/seo/metadata";
 import type { Project } from "@/types/projects";
@@ -85,10 +81,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
 
       <article className="project-detail">
         <header className="route-heading animate-slide-in">
-          <p className="eyebrow">
-            {project.category.toUpperCase()}
-            {project.date && ` · ${formatProjectDate(project.date).toUpperCase()}`}
-          </p>
+          <p className="eyebrow">{project.category.toUpperCase()}</p>
           <Title className="mt-3 text-4xl font-medium tracking-[-0.05em] sm:text-5xl">{project.title}</Title>
           <p className="mt-4 max-w-2xl text-lg leading-7 text-muted-foreground">{project.description}</p>
         </header>
